@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: "1,16,31,46 * * * 1-5"
   workflow_dispatch:
+    inputs:
+      test:
+        description: "Namuna signal yuborish"
+        type: boolean
+        default: false
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -17,3 +22,4 @@ jobs:
           TWELVE_API_KEY: ${{ secrets.TWELVE_DATA_KEY }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SEND_TEST: ${{ github.event.inputs.test }}
