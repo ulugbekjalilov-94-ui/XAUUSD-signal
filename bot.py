@@ -12,6 +12,10 @@ def send(text):
 
 
 def main():
+    if os.environ.get("SEND_TEST") == "true":
+        send("🧪 NAMUNA (haqiqiy signal emas)\n🟢 BUY XAUUSD [M15] ⭐ kuchli\nKirish: 3750.00\nSL: 3735.00\n"
+             "TP1 (equilibrium): 3810.00\nTP2 (premium/discount): 3870.00")
+        return
     now = datetime.now(timezone.utc)
     for tf, mins, name in TFS:
         try:
