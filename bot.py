@@ -11,10 +11,21 @@ def send(text):
                   data={"chat_id": os.environ["CHAT_ID"], "text": text}, timeout=30).raise_for_status()
 
 
+def report():
+    for tf, mins, name in TFS:
+        try:
+            c = candles(tf, mins)
+        except Exception as e:
+            print(name, e); continue
+        res = find_all(c)
+        print(f"{name}: oxirgi {len(c)} shamda ({c[0]['t']:%m-%d} dan {c[-1]['t']:%m-%d} gacha) {len(res)} ta setup")
+        for s in res[-10:]:
+            print("   ", c[s["i"]]["t"], s["side"], round(s["entry"], 2), "kuchli" if s["strong"] else "")
+
+
 def main():
     if os.environ.get("SEND_TEST") == "true":
-        send("🧪 NAMUNA (haqiqiy signal emas)\n🟢 BUY XAUUSD [M15] ⭐ kuchli\nKirish: 3750.00\nSL: 3735.00\n"
-             "TP1 (equilibrium): 3810.00\nTP2 (premium/discount): 3870.00")
+        report()
         return
     now = datetime.now(timezone.utc)
     for tf, mins, name in TFS:
