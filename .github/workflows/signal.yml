@@ -5,9 +5,14 @@ on:
   workflow_dispatch:
     inputs:
       test:
-        description: "Namuna signal yuborish"
+        description: "Diagnostika: oxirgi setup'larni logga chiqarish"
         type: boolean
         default: false
+permissions:
+  contents: write
+concurrency:
+  group: xauusd-signal
+  cancel-in-progress: false
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -23,3 +28,9 @@ jobs:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           SEND_TEST: ${{ github.event.inputs.test }}
+      - name: Holatni saqlash
+        run: |
+          git config user.name "signal-bot"
+          git config user.email "signal-bot@users.noreply.github.com"
+          if [ -f signals_sent.json ]; then git add signals_sent.json; fi
+          git diff --cached --quiet || (git commit -m "state" && git pull --rebase && git push)
